@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyCircle</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f6f6f6;
+  color:#181818;
+  font:14px Arial,sans-serif;
+}
+
+button{
+  border:0;
+  background:#181818;
+  color:#fff;
+  padding:11px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  margin:5px 0 10px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  background:#fff;
+}
+
+textarea{
+  min-height:80px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+}
+
+.container{
+  max-width:720px;
+  margin:auto;
+  padding:15px;
+}
+
+.center{
+  text-align:center;
+}
+
+header{
+  background:#fff;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h2{
+  margin:0;
+}
+
+header small{
+  color:#777;
+}
+
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#fff;
+  border-top:1px solid #eee;
+  display:flex;
+  justify-content:space-around;
+  padding:9px 0;
+  z-index:5;
+}
+
+nav div{
+  text-align:center;
+  font-size:11px;
+  color:#666;
+  cursor:pointer;
+}
+
+nav b{
+  display:block;
+  font-size:19px;
+  margin-bottom:2px;
+}
+
+.page{
+  display:none;
+  padding-bottom:75px;
+}
+
+.page.active{
+  display:block;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.tile{
+  background:#fff;
+  padding:15px;
+  border-radius:15px;
+  border:1px solid #eee;
+  cursor:pointer;
+}
+
+.tile b{
+  display:block;
+  font-size:15px;
+  margin-top:7px;
+}
+
+.tile small{
+  color:#777;
+}
+
+.progress{
+  height:9px;
+  background:#e8e8e8;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.bar{
+  height:100%;
+  background:#181818;
+  width:0;
+  transition:.3s;
+}
+
+.statgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.stat{
+  background:#f6f6f6;
+  padding:12px;
+  border-radius:12px;
+}
+
+.stat b{
+  display:block;
+  font-size:19px;
+}
+
+.stat small{
+  color:#777;
+}
+
+.item{
+  border:1px solid #eee;
+  border-radius:12px;
+  padding:12px;
+  margin-top:9px;
+}
+
+.actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.actions button{
+  background:#eee;
+  color:#181818;
+  font-size:12px;
+}
+
+.tag{
+  display:inline-block;
+  background:#eee;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.msg{
+  background:#eee;
+  padding:9px 12px;
+  border-radius:12px;
+  margin:6px 0;
+  max-width:80%;
+}
+
+.mine{
+  background:#181818;
+  color:#fff;
+  margin-left:auto;
+}
+
+.chatbox{
+  height:270px;
+  overflow:auto;
+  background:#f7f7f7;
+  padding:10px;
+  border-radius:12px;
+}
+
+.avatar{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:#eee;
+  object-fit:cover;
+  margin:auto;
+}
+
+.auth{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.authbox{
+  background:#fff;
+  width:100%;
+  max-width:400px;
+  padding:24px;
+  border-radius:20px;
+}
+
+h1,h2,h3{
+  margin-top:0;
+}
+
+.muted{
+  color:#777;
+  font-size:12px;
+}
+
+.notice{
+  background:#f0f0f0;
+  padding:10px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+.error{
+  background:#ffecec;
+  color:#b00020;
+  padding:10px;
+  border-radius:10px;
+  margin:10px 0;
+  font-size:12px;
+}
+
+.success{
+  background:#ecfff0;
+  color:#176b2c;
+  padding:10px;
+  border-radius:10px;
+  margin:10px 0;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= AUTH ================= -->
+
+<div id="auth" class="auth">
+
+  <div class="authbox">
+
+    <div class="center">
+      <h1>StudyCircle</h1>
+      <p class="muted">Study • Connect • Grow</p>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div id="loginBox">
+
+      <h2>Welcome back 👋</h2>
+
+      <input
+        id="loginEmail"
+        type="email"
+        placeholder="Email"
+      >
+
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Password"
+      >
+
+      <button id="loginBtn" style="width:100%">
+        Login
+      </button>
+
+      <div id="loginMessage"></div>
+
+      <p class="center muted">
+        New student?
+        <button
+          id="showSignupBtn"
+          style="background:none;color:#181818;padding:0"
+        >
+          Create account
+        </button>
+      </p>
+
+    </div>
+
+
+    <!-- SIGNUP -->
+
+    <div id="signupBox" class="hidden">
+
+      <h2>Create account 🎓</h2>
+
+      <input
+        id="signupName"
+        placeholder="Name"
+      >
+
+      <input
+        id="signupEmail"
+        type="email"
+        placeholder="Email"
+      >
+
+      <input
+        id="signupPassword"
+        type="password"
+        placeholder="Password"
+      >
+
+      <label>What are you preparing for?</label>
+
+      <select id="exam"></select>
+
+      <div id="subjectPreview" class="notice"></div>
+
+      <button id="signupBtn" style="width:100%">
+        Create account
+      </button>
+
+      <div id="signupMessage"></div>
+
+      <p class="center muted">
+        Already registered?
+        <button
+          id="showLoginBtn"
+          style="background:none;color:#181818;padding:0"
+        >
+          Login
+        </button>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= APP ================= -->
+
+<div id="app" class="hidden">
+
+<header>
+
+  <div>
+    <h2>StudyCircle</h2>
+    <small id="hello"></small>
+  </div>
+
+  <button id="logoutBtn">
+    Logout
+  </button>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="container">
+
+<div class="card">
+
+<h2>Welcome 👋</h2>
+
+<p id="homeExam" class="muted"></p>
+
+<div class="progress">
+  <div id="homeBar" class="bar"></div>
+</div>
+
+<p id="homePercent">0%</p>
+
+</div>
+
+
+<div class="grid">
+
+<div class="tile" data-go="study">
+📚
+<b>Study</b>
+<small>Subjects & tracker</small>
+</div>
+
+<div class="tile" data-go="planner">
+📝
+<b>Planner</b>
+<small>Tasks</small>
+</div>
+
+<div class="tile" data-go="feed">
+📰
+<b>Feed</b>
+<small>Study posts</small>
+</div>
+
+<div class="tile" data-go="resources">
+📎
+<b>Resources</b>
+<small>Study material</small>
+</div>
+
+<div class="tile" data-go="groups">
+👥
+<b>Groups</b>
+<small>Study together</small>
+</div>
+
+<div class="tile" data-go="chat">
+💬
+<b>Chat</b>
+<small>Study only</small>
+</div>
+
+<div class="tile" data-go="ai">
+🤖
+<b>AI Teacher</b>
+<small>Ask doubts</small>
+</div>
+
+<div class="tile" data-go="meetups">
+📍
+<b>Meetups</b>
+<small>Offline activities</small>
+</div>
+
+<div class="tile" data-go="talents">
+🎨
+<b>Talents</b>
+<small>Show skills</small>
+</div>
+
+<div class="tile" data-go="rooms">
+💻
+<b>Study Rooms</b>
+<small>Focus together</small>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STUDY -->
+  <!-- SUBJECT DETAILS -->
+<section id="subjectDetails" class="page">
+  <div class="container">
+
+    <div class="card">
+      <button onclick="go('study')">← Back to Subjects</button>
+
+      <h2 id="subjectTitle">📚 Subject</h2>
+      <p id="subjectProgressText" class="muted">0% completed</p>
+
+      <div class="progress">
+        <div id="subjectProgressBar" class="bar"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📖 Chapters</h3>
+      <div id="chapterList"></div>
+    </div>
+
+    <div class="card">
+      <h3>📝 My Notes</h3>
+
+      <textarea
+        id="subjectNotes"
+        placeholder="Write your notes here..."
+      ></textarea>
+
+      <button onclick="saveSubjectNotes()">
+        Save Notes
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Revision Tracker</h3>
+
+      <div id="revisionList"></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="study" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>📚 My Subjects</h2>
+
+<div id="subjects"></div>
+
+</div>
+
+
+<div class="card">
+
+<h2>➕ Add Topic</h2>
+
+<input
+id="topic"
+placeholder="Example: Trigonometry"
+>
+
+<button id="addTopicBtn">
+Add Topic
+</button>
+
+<div id="topics"></div>
+
+</div>
+
+
+<div class="card center">
+
+<h2>⏱️ Focus Timer</h2>
+
+<h1 id="timer">25:00</h1>
+
+<button id="startTimerBtn">Start</button>
+<button id="pauseTimerBtn">Pause</button>
+<button id="resetTimerBtn">Reset</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SUBJECT DETAILS -->
+<section id="subjectDetails" class="page">
+  <div class="container">
+
+    <div class="card">
+      <button onclick="go('study')">← Back</button>
+
+      <h2 id="subjectTitle">📚 Subject</h2>
+
+      <p id="subjectProgressText" class="muted">
+        0% completed
+      </p>
+
+      <div class="progress">
+        <div id="subjectProgressBar" class="bar"></div>
+      </div>
+    </div>
+
+    <!-- CHAPTERS -->
+    <div class="card">
+      <h3>📖 Chapters</h3>
+      <div id="chapterList"></div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="card">
+      <h3>📝 My Notes</h3>
+
+      <textarea
+        id="subjectNotes"
+        placeholder="Write your notes for this subject..."
+      ></textarea>
+
+      <button onclick="saveSubjectNotes()">
+        Save Notes
+      </button>
+    </div>
+
+    <!-- REVISION -->
+    <div class="card">
+      <h3>🔄 Revision Tracker</h3>
+
+      <div id="revisionList"></div>
+    </div>
+
+  </div>
+</section>
+  
+<!-- PLANNER -->
+
+<section id="planner" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>📝 Planner</h2>
+
+<input
+id="task"
+placeholder="Study task"
+>
+
+<input
+id="date"
+type="date"
+>
+
+<button id="addTaskBtn">
+Add Task
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>My Tasks</h2>
+
+<div id="tasks"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FEED -->
+
+<section id="feed" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>📰 Create Study Post</h2>
+
+<textarea
+id="post"
+placeholder="Share a study tip, doubt or useful information"
+></textarea>
+
+<button id="addPostBtn">
+Post
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Study Feed</h2>
+
+<div id="posts"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESOURCES -->
+
+<section id="resources" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>📎 Add Resource</h2>
+
+<input
+id="resourceTitle"
+placeholder="Resource title"
+>
+
+<input
+id="resourceLink"
+placeholder="Link / description"
+>
+
+<button id="addResourceBtn">
+Add Resource
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Resources</h2>
+
+<div id="resourcesList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GROUPS -->
+
+<section id="groups" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>👥 Create Study Group</h2>
+
+<input
+id="groupName"
+placeholder="Group name"
+>
+
+<input
+id="groupGoal"
+placeholder="Study goal"
+>
+
+<button id="addGroupBtn">
+Create
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Study Groups</h2>
+
+<div id="groupsList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CHAT -->
+
+<section id="chat" class="page">
+
+<div class="container">
+
+<div class="notice">
+Study-focused conversations only.
+</div>
+
+<div class="card">
+
+<select id="chatType">
+
+<option value="one">
+1-on-1 Study Chat
+</option>
+
+<option value="group">
+Group Study Chat
+</option>
+
+</select>
+
+<input
+id="chatName"
+placeholder="Student / group name"
+>
+
+<div id="chatbox" class="chatbox"></div>
+
+<div style="display:flex;gap:6px">
+
+<input
+id="message"
+placeholder="Study message"
+>
+
+<button id="sendMessageBtn">
+Send
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AI -->
+
+<section id="ai" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>🤖 AI Teacher</h2>
+
+<select id="aiSubject"></select>
+
+<textarea
+id="question"
+placeholder="Ask your doubt"
+></textarea>
+
+<button id="askAIBtn">
+Ask
+</button>
+
+<div id="answer" class="item hidden"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ROOMS -->
+
+<section id="rooms" class="page">
+
+<div class="container">
+
+<div class="notice">
+Online study rooms are currently a prototype.
+</div>
+
+<div class="card">
+
+<h2>💻 Study Rooms</h2>
+
+<input
+id="room"
+placeholder="Room name"
+>
+
+<button id="addRoomBtn">
+Create Room
+</button>
+
+<div id="roomsList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MEETUPS -->
+
+<section id="meetups" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>📍 Offline Meetups</h2>
+
+<select id="meetupState">
+
+<option>All States</option>
+<option>Telangana</option>
+<option>Andhra Pradesh</option>
+<option>Delhi</option>
+<option>Karnataka</option>
+<option>Maharashtra</option>
+
+</select>
+
+
+<select id="meetupType">
+
+<option>All Activities</option>
+<option>Sports</option>
+<option>Dance</option>
+<option>Singing</option>
+<option>Art</option>
+<option>Acting</option>
+<option>Coding</option>
+<option>Study</option>
+
+</select>
+
+<div id="meetupsList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TALENTS -->
+
+<section id="talents" class="page">
+
+<div class="container">
+
+<div class="card">
+
+<h2>🎨 Talent Hub</h2>
+
+<select id="talentType">
+
+<option>Dance</option>
+<option>Singing</option>
+<option>Music</option>
+<option>Art</option>
+<option>Acting</option>
+<option>Coding</option>
+<option>Sports</option>
+<option>Writing</option>
+
+</select>
+
+<textarea
+id="talent"
+placeholder="Tell us about your talent"
+></textarea>
+
+<button id="addTalentBtn">
+Share Talent
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>🌟 Student Talents</h2>
+
+<div id="talentsList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+<div class="container">
+
+<div class="card center">
+
+<img
+id="avatar"
+class="avatar"
+src="https://via.placeholder.com/80"
+>
+
+<h2 id="profileName"></h2>
+
+<p id="profileEmail" class="muted"></p>
+
+<button id="editProfileBtn">
+✏️ Edit Profile
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>🎓 Student Profile</h2>
+
+<div class="statgrid">
+
+<div class="stat">
+<b id="profileExam"></b>
+<small>Exam</small>
+</div>
+
+<div class="stat">
+<b id="profileClass"></b>
+<small>Class</small>
+</div>
+
+<div class="stat">
+<b id="profileGoal"></b>
+<small>Goal</small>
+</div>
+
+<div class="stat">
+<b id="profileSubjects"></b>
+<small>Subjects</small>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>📊 Progress</h2>
+
+<div class="progress">
+<div id="profileBar" class="bar"></div>
+</div>
+
+<p id="profilePercent"></p>
+
+<div class="statgrid">
+
+<div class="stat">
+<b id="topicCount">0</b>
+<small>Topics completed</small>
+</div>
+
+<div class="stat">
+<b id="taskCount">0</b>
+<small>Tasks completed</small>
+</div>
+
+<div class="stat">
+<b id="postCount">0</b>
+<small>Posts</small>
+</div>
+
+<div class="stat">
+<b id="resourceCount">0</b>
+<small>Resources</small>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🔥 Streak</h2>
+
+<h1 id="streak">0 days</h1>
+
+</div>
+
+
+<div class="card">
+
+<h2>🏆 Badges</h2>
+
+<p id="badges" class="muted"></p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NAV -->
+
+<nav>
+
+<div data-go="home">
+<b>🏠</b>
+Home
+</div>
+
+<div data-go="study">
+<b>📚</b>
+Study
+</div>
+
+<div data-go="planner">
+<b>📝</b>
+Plan
+</div>
+
+<div data-go="feed">
+<b>📰</b>
+Feed
+</div>
+
+<div data-go="profile">
+<b>👤</b>
+Profile
+</div>
+
+</nav>
+
+</div>
+
+
+<!-- ================= FIREBASE ================= -->
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  updateDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+
+/* ================= FIREBASE CONFIG ================= */
+
+const firebaseConfig = {
+
+  apiKey:
+    "AIzaSyA7Or4tRGS_KCIVt6gOGDAuN1vfN7QqxF4",
+
+  authDomain:
+    "studycircle-4b389.firebaseapp.com",
+
+  projectId:
+    "studycircle-4b389",
+
+  storageBucket:
+    "studycircle-4b389.firebasestorage.app",
+
+  messagingSenderId:
+    "105261871040",
+
+  appId:
+    "1:105261871040:web:3ee85f173def178ae42225",
+
+  measurementId:
+    "G-L2WPCJJG0R"
+};
+
+
+/* ================= INITIALIZE ================= */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+/* ================= EXAMS ================= */
+
+const exams = {
+
+"NDA":[
+"Mathematics",
+"English",
+"General Science",
+"History",
+"Geography",
+"Polity",
+"Current Affairs"
+],
+
+"CDS":[
+"English",
+"General Knowledge",
+"Elementary Mathematics"
+],
+
+"AFCAT":[
+"English",
+"General Awareness",
+"Numerical Ability",
+"Reasoning",
+"Military Aptitude"
+],
+
+"JEE":[
+"Physics",
+"Chemistry",
+"Mathematics"
+],
+
+"NEET":[
+"Physics",
+"Chemistry",
+"Biology"
+],
+
+"Boards":[
+"Mathematics",
+"Physics",
+"Chemistry",
+"Biology",
+"English"
+],
+
+"CUET":[
+"Languages",
+"General Aptitude",
+"Domain Subjects"
+],
+
+"Other":[
+"Custom Subject"
+]
+
+};
+
+
+/* ================= STATE ================= */
+
+let currentUser = null;
+
+let userProfile = null;
+
+let appData = {
+
+  topics:[],
+  tasks:[],
+  posts:[],
+  resources:[],
+  groups:[],
+  messages:[],
+  rooms:[],
+  talents:[],
+  meetups:[],
+  activity:{}
+
+};
+
+
+/* ================= HELPERS ================= */
+
+function $(id){
+
+  return document.getElementById(id);
+
+}
+
+
+function escapeHTML(value){
+
+  const div = document.createElement("div");
+
+  div.textContent = value ?? "";
+
+  return div.innerHTML;
+
+}
+
+
+function showMessage(id,text,type="error"){
+
+  $(id).innerHTML =
+    `<div class="${type}">${escapeHTML(text)}</div>`;
+
+}
+
+
+function clearMessage(id){
+
+  $(id).innerHTML = "";
+
+}
+
+
+/* ================= EXAM DROPDOWN ================= */
+
+const examSelect = $("exam");
+
+Object.keys(exams).forEach(examName => {
+
+  const option = document.createElement("option");
+
+  option.value = examName;
+
+  option.textContent = examName;
+
+  examSelect.appendChild(option);
+
+});
+
+
+function updateSubjectPreview(){
+
+  const selected = examSelect.value;
+
+  $("subjectPreview").innerHTML =
+    "<b>Subjects:</b><br>" +
+    exams[selected].join(" • ");
+
+}
+
+examSelect.addEventListener(
+  "change",
+  updateSubjectPreview
+);
+
+updateSubjectPreview();
+
+
+/* ================= AUTH UI ================= */
+
+$("showSignupBtn").addEventListener(
+  "click",
+  () => {
+
+    $("loginBox").classList.add("hidden");
+
+    $("signupBox").classList.remove("hidden");
+
+    clearMessage("loginMessage");
+
+  }
+);
+
+
+$("showLoginBtn").addEventListener(
+  "click",
+  () => {
+
+    $("signupBox").classList.add("hidden");
+
+    $("loginBox").classList.remove("hidden");
+
+    clearMessage("signupMessage");
+
+  }
+);
+
+
+/* ================= SIGNUP ================= */
+
+$("signupBtn").addEventListener(
+  "click",
+  async () => {
+
+    const name =
+      $("signupName").value.trim();
+
+    const email =
+      $("signupEmail").value.trim();
+
+    const password =
+      $("signupPassword").value;
+
+    const exam =
+      $("exam").value;
+
+
+    clearMessage("signupMessage");
+
+
+    if(!name || !email || !password){
+
+      showMessage(
+        "signupMessage",
+        "Please fill all fields."
+      );
+
+      return;
+
+    }
+
+
+    if(password.length < 6){
+
+      showMessage(
+        "signupMessage",
+        "Password must be at least 6 characters."
+      );
+
+      return;
+
+    }
+
+
+    try{
+
+      $("signupBtn").disabled = true;
+
+      $("signupBtn").innerText =
+        "Creating account...";
+
+
+      const result =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+
+      const uid = result.user.uid;
+
+
+      userProfile = {
+
+        uid:uid,
+
+        name:name,
+
+        email:email,
+
+        exam:exam,
+
+        className:"",
+
+        goal:"",
+
+        subjects:exams[exam],
+
+        createdAt:serverTimestamp()
+
+      };
+
+
+      await setDoc(
+        doc(db,"users",uid),
+        userProfile
+      );
+
+
+      await setDoc(
+        doc(db,"users",uid,"app","data"),
+        {
+
+          topics:[],
+          tasks:[],
+          posts:[],
+          resources:[],
+          groups:[],
+          messages:[],
+          rooms:[],
+          talents:[],
+          meetups:[],
+          activity:{}
+
+        }
+      );
+
+
+      showMessage(
+        "signupMessage",
+        "Account created successfully 🎉",
+        "success"
+      );
+
+
+    }catch(error){
+
+      console.error(error);
+
+      showMessage(
+        "signupMessage",
+        firebaseError(error.code)
+      );
+
+    }finally{
+
+      $("signupBtn").disabled = false;
+
+      $("signupBtn").innerText =
+        "Create account";
+
+    }
+
+  }
+);
+
+
+/* ================= LOGIN ================= */
+
+$("loginBtn").addEventListener(
+  "click",
+  async () => {
+
+    const email =
+      $("loginEmail").value.trim();
+
+    const password =
+      $("loginPassword").value;
+
+
+    clearMessage("loginMessage");
+
+
+    if(!email || !password){
+
+      showMessage(
+        "loginMessage",
+        "Enter your email and password."
+      );
+
+      return;
+
+    }
+
+
+    try{
+
+      $("loginBtn").disabled = true;
+
+      $("loginBtn").innerText =
+        "Logging in...";
+
+
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+      
+    }catch(error){
+
+      console.error(error);
+
+      showMessage(
+        "loginMessage",
+        firebaseError(error.code)
+      );
+
+    }finally{
+
+      $("loginBtn").disabled = false;
+
+      $("loginBtn").innerText =
+        "Login";
+
+    }
+
+  }
+);
+
+
+/* ================= FIREBASE ERRORS ================= */
+
+function firebaseError(code){
+
+  switch(code){
+
+    case "auth/invalid-email":
+      return "Please enter a valid email.";
+
+    case "auth/user-not-found":
+      return "No account found with this email.";
+
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+
+    case "auth/email-already-in-use":
+      return "This email already has an account.";
+
+    case "auth/weak-password":
+      return "Password must be at least 6 characters.";
+
+    case "auth/operation-not-allowed":
+      return "Email/Password authentication is not enabled in Firebase.";
+
+    case "auth/network-request-failed":
+      return "Network problem. Check your internet.";
+
+    case "permission-denied":
+      return "Firestore permission denied. Check your Firestore rules.";
+
+    default:
+      return "Something went wrong. Please try again.";
+
+  }
+
+}
+
+
+/* ================= AUTH STATE ================= */
+
+onAuthStateChanged(
+  auth,
+  async firebaseUser => {
+
+    if(firebaseUser){
+
+      currentUser = firebaseUser;
+
+      await loadUser();
+
+      await loadData();
+
+      openApp();
+
+    }else{
+
+      currentUser = null;
+
+      userProfile = null;
+
+      $("auth").classList.remove("hidden");
+
+      $("app").classList.add("hidden");
+
+    }
+
+  }
+);
+
+
+/* ================= LOAD USER ================= */
+
+async function loadUser(){
+
+  const snap =
+    await getDoc(
+      doc(db,"users",currentUser.uid)
+    );
+
+
+  if(snap.exists()){
+
+    userProfile = snap.data();
+
+  }else{
+
+    userProfile = {
+
+      uid:currentUser.uid,
+
+      name:currentUser.email.split("@")[0],
+
+      email:currentUser.email,
+
+      exam:"Other",
+
+      className:"",
+
+      goal:"",
+
+      subjects:exams.Other
+
+    };
+
+    await setDoc(
+      doc(db,"users",currentUser.uid),
+      userProfile
+    );
+
+  }
+
+}
+
+
+/* ================= LOAD DATA ================= */
+
+async function loadData(){
+
+  const ref =
+    doc(
+      db,
+      "users",
+      currentUser.uid,
+      "app",
+      "data"
+    );
+
+
+  const snap =
+    await getDoc(ref);
+
+
+  if(snap.exists()){
+
+    appData = {
+
+      ...appData,
+      ...snap.data()
+
+    };
+
+  }else{
+
+    await setDoc(ref,appData);
+
+  }
+
+}
+
+
+/* ================= SAVE DATA ================= */
+
+async function saveData(){
+
+  if(!currentUser)return;
+
+  await setDoc(
+
+    doc(
+      db,
+      "users",
+      currentUser.uid,
+      "app",
+      "data"
+    ),
+
+    appData
+
+  );
+
+}
+
+
+/* ================= OPEN APP ================= */
+
+function openApp(){
+
+  $("auth").classList.add("hidden");
+
+  $("app").classList.remove("hidden");
+
+  $("hello").innerText =
+    "Hi, " + userProfile.name;
+
+  refresh();
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+$("logoutBtn").addEventListener(
+  "click",
+  async () => {
+
+    await signOut(auth);
+
+  }
+);
+
+
+/* ================= NAVIGATION ================= */
+
+document.querySelectorAll("[data-go]")
+.forEach(element => {
+
+  element.addEventListener(
+    "click",
+    () => go(element.dataset.go)
+  );
+
+});
+
+
+function go(id){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page =>
+      page.classList.remove("active")
+    );
+
+
+  const page =
+    document.getElementById(id);
+
+
+  if(page){
+
+    page.classList.add("active");
+
+  }
+
+
+  refresh();
+
+}
+
+
+/* ================= SUBJECTS ================= */
+
+function renderSubjects(){
+
+  let box=document.getElementById("subjects");
+
+  box.innerHTML="";
+
+  user.subjects.forEach((subject,index)=>{
+
+    let d=document.createElement("div");
+
+    d.className="item";
+
+    d.innerHTML=`
+      <button
+        onclick="openSubject(${index})"
+        style="
+          width:100%;
+          text-align:left;
+          background:#fff;
+          color:#181818;
+          border:1px solid #eee;
+          font-size:15px;
+        "
+      >
+        📚 ${esc(subject)}
+      </button>
+    `;
+
+    box.appendChild(d);
+
+  });
+
+    }
+  
+function openSubject(index){
+
+  const subject = user.subjects[index];
+
+  document.getElementById("subjectTitle").innerText =
+    "📚 " + subject;
+
+  if(!data.subjects){
+    data.subjects={};
+  }
+
+  if(!data.subjects[subject]){
+
+    data.subjects[subject]={
+      chapters:getDefaultChapters(subject),
+      notes:"",
+      revisions:{}
+    };
+
+    save();
+  }
+
+  renderSubjectDetails(subject);
+
+  go("subjectDetails");
+}
+
+/* ================= TOPICS ================= */
+
+$("addTopicBtn").addEventListener(
+  "click",
+  async () => {
+
+    const value =
+      $("topic").value.trim();
+
+    if(!value)return;
+
+
+    appData.topics.push({
+
+      name:value,
+
+      done:false
+
+    });
+
+
+    $("topic").value = "";
+
+    markActivity();
+
+    await saveData();
+
+    renderTopics();
+
+    updateProfile();
+
+  }
+);
+
+
+function renderTopics(){
+
+  const box = $("topics");
+
+  box.innerHTML = "";
+
+
+  appData.topics
+  .forEach((topic,index) => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <label>
+
+        <input
+          type="checkbox"
+          style="width:auto"
+          ${topic.done ? "checked" : ""}
+        >
+
+        ${escapeHTML(topic.name)}
+
+      </label>
+
+    `;
+
+
+    item.querySelector("input")
+    .addEventListener(
+      "change",
+      async () => {
+
+        topic.done =
+          !topic.done;
+
+        markActivity();
+
+        await saveData();
+
+        updateProfile();
+
+      }
+    );
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= TIMER ================= */
+
+let seconds = 1500;
+
+let timerInterval = null;
+
+
+function timerUpdate(){
+
+  const minutes =
+    Math.floor(seconds / 60);
+
+  const secs =
+    seconds % 60;
+
+
+  $("timer").innerText =
+
+    String(minutes).padStart(2,"0")
+    +
+    ":"
+    +
+    String(secs).padStart(2,"0");
+
+}
+
+
+$("startTimerBtn")
+.addEventListener(
+  "click",
+  () => {
+
+    if(timerInterval)return;
+
+    markActivity();
+
+    timerInterval =
+      setInterval(
+        () => {
+
+          if(seconds > 0){
+
+            seconds--;
+
+            timerUpdate();
+
+          }else{
+
+            clearInterval(timerInterval);
+
+            timerInterval = null;
+
+            alert(
+              "Focus session complete 🎉"
+            );
+
+          }
+
+        },
+        1000
+      );
+
+  }
+);
+
+
+$("pauseTimerBtn")
+.addEventListener(
+  "click",
+  () => {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+  }
+);
+
+
+$("resetTimerBtn")
+.addEventListener(
+  "click",
+  () => {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    seconds = 1500;
+
+    timerUpdate();
+
+  }
+);
+
+
+/* ================= PLANNER ================= */
+
+$("addTaskBtn").addEventListener(
+  "click",
+  async () => {
+
+    const title =
+      $("task").value.trim();
+
+    const date =
+      $("date").value;
+
+
+    if(!title)return;
+
+
+    appData.tasks.push({
+
+      title:title,
+
+      date:date,
+
+      done:false
+
+    });
+
+
+    $("task").value = "";
+
+    await saveData();
+
+    renderTasks();
+
+    updateProfile();
+
+  }
+);
+
+
+function renderTasks(){
+
+  const box = $("tasks");
+
+  box.innerHTML = "";
+
+
+  appData.tasks
+  .forEach((task,index) => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <b>${escapeHTML(task.title)}</b>
+
+      <p class="muted">
+        ${escapeHTML(task.date || "No date")}
+      </p>
+
+      <button>
+        ${task.done ? "Undo" : "Complete"}
+      </button>
+
+    `;
+
+
+    item.querySelector("button")
+    .addEventListener(
+      "click",
+      async () => {
+
+        task.done = !task.done;
+
+        markActivity();
+
+        await saveData();
+
+        renderTasks();
+
+        updateProfile();
+
+      }
+    );
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= POSTS ================= */
+
+$("addPostBtn").addEventListener(
+  "click",
+  async () => {
+
+    const text =
+      $("post").value.trim();
+
+    if(!text)return;
+
+
+    appData.posts.unshift({
+
+      name:userProfile.name,
+
+      uid:currentUser.uid,
+
+      text:text,
+
+      likes:0,
+
+      comments:[]
+
+    });
+
+
+    $("post").value = "";
+
+    markActivity();
+
+    await saveData();
+
+    renderPosts();
+
+    updateProfile();
+
+  }
+);
+
+
+function renderPosts(){
+
+  const box = $("posts");
+
+  box.innerHTML = "";
+
+
+  appData.posts
+  .forEach((post,index) => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <b>👤 ${escapeHTML(post.name)}</b>
+
+      <p>
+        ${escapeHTML(post.text)}
+      </p>
+
+      <div class="actions">
+
+        <button>
+          ❤️ ${post.likes || 0}
+        </button>
+
+        <button>
+          💬 Comment
+        </button>
+
+        <button>
+          ↗ Share
+        </button>
+
+      </div>
+
+      <div class="comments"></div>
+
+    `;
+
+
+    const buttons =
+      item.querySelectorAll(".actions button");
+
+
+    buttons[0].addEventListener(
+      "click",
+      async () => {
+
+        post.likes =
+          (post.likes || 0) + 1;
+
+        await saveData();
+
+        renderPosts();
+
+      }
+    );
+
+
+    buttons[1].addEventListener(
+      "click",
+      async () => {
+
+        const comment =
+          prompt(
+            "Study-related comment:"
+          );
+
+        if(!comment)return;
+
+        if(!post.comments)
+          post.comments = [];
+
+        post.comments.push(comment);
+
+        await saveData();
+
+        renderPosts();
+
+      }
+    );
+
+
+    buttons[2].addEventListener(
+      "click",
+      async () => {
+
+        try{
+
+          await navigator.clipboard
+            .writeText(post.text);
+
+          alert(
+            "Post copied 👍"
+          );
+
+        }catch{
+
+          alert(
+            "Could not copy post."
+          );
+
+        }
+
+      }
+    );
+
+
+    const commentsBox =
+      item.querySelector(".comments");
+
+
+    (post.comments || [])
+    .forEach(comment => {
+
+      const c =
+        document.createElement("div");
+
+      c.className = "item";
+
+      c.innerText = comment;
+
+      commentsBox.appendChild(c);
+
+    });
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= RESOURCES ================= */
+
+$("addResourceBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const title =
+      $("resourceTitle").value.trim();
+
+    const link =
+      $("resourceLink").value.trim();
+
+
+    if(!title || !link)return;
+
+
+    appData.resources.push({
+
+      title:title,
+
+      link:link,
+
+      by:userProfile.name
+
+    });
+
+
+    $("resourceTitle").value = "";
+
+    $("resourceLink").value = "";
+
+    markActivity();
+
+    await saveData();
+
+    renderResources();
+
+    updateProfile();
+
+  }
+);
+
+
+function renderResources(){
+
+  const box =
+    $("resourcesList");
+
+  box.innerHTML = "";
+
+
+  appData.resources
+  .forEach(resource => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <b>
+        ${escapeHTML(resource.title)}
+      </b>
+
+      <p class="muted">
+        ${escapeHTML(resource.link)}
+      </p>
+
+      <small>
+        By ${escapeHTML(resource.by)}
+      </small>
+
+    `;
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= GROUPS ================= */
+
+$("addGroupBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const name =
+      $("groupName").value.trim();
+
+    const goal =
+      $("groupGoal").value.trim();
+
+
+    if(!name || !goal)return;
+
+
+    appData.groups.push({
+
+      name:name,
+
+      goal:goal,
+
+      members:1,
+
+      joined:true
+
+    });
+
+
+    $("groupName").value = "";
+
+    $("groupGoal").value = "";
+
+    await saveData();
+
+    renderGroups();
+
+    updateProfile();
+
+  }
+);
+
+
+function renderGroups(){
+
+  const box =
+    $("groupsList");
+
+  box.innerHTML = "";
+
+
+  appData.groups
+  .forEach((group,index) => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <b>
+        👥 ${escapeHTML(group.name)}
+      </b>
+
+      <p class="muted">
+        🎯 ${escapeHTML(group.goal)}
+      </p>
+
+      <p class="muted">
+        👤 ${group.members} members
+      </p>
+
+      <button>
+        ${group.joined ? "Joined" : "Join"}
+      </button>
+
+    `;
+
+
+    item.querySelector("button")
+    .addEventListener(
+      "click",
+      async () => {
+
+        if(group.joined)return;
+
+        group.joined = true;
+
+        group.members++;
+
+        markActivity();
+
+        await saveData();
+
+        renderGroups();
+
+        updateProfile();
+
+      }
+    );
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= CHAT ================= */
+
+$("sendMessageBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const text =
+      $("message").value.trim();
+
+    const person =
+      $("chatName").value.trim();
+
+
+    if(!text || !person)return;
+
+
+    appData.messages.push({
+
+      from:userProfile.name,
+
+      fromUid:currentUser.uid,
+
+      to:person,
+
+      text:text,
+
+      type:$("chatType").value
+
+    });
+
+
+    $("message").value = "";
+
+    markActivity();
+
+    await saveData();
+
+    renderChat();
+
+  }
+);
+
+
+function renderChat(){
+
+  const box =
+    $("chatbox");
+
+  if(!box)return;
+
+
+  const person =
+    $("chatName").value.trim();
+
+
+  box.innerHTML = "";
+
+
+  appData.messages
+  .filter(message =>
+    !person ||
+    message.to === person ||
+    message.from === person
+  )
+  .forEach(message => {
+
+    const div =
+      document.createElement("div");
+
+    div.className =
+      "msg " +
+      (
+        message.from === userProfile.name
+        ? "mine"
+        : ""
+      );
+
+
+    div.innerText =
+      message.from +
+      ": " +
+      message.text;
+
+
+    box.appendChild(div);
+
+  });
+
+}
+
+
+$("chatName")
+.addEventListener(
+  "input",
+  renderChat
+);
+
+
+/* ================= AI TEACHER ================= */
+
+function loadAISubjects(){
+
+  const box =
+    $("aiSubject");
+
+  box.innerHTML = "";
+
+
+  (userProfile.subjects || [])
+  .forEach(subject => {
+
+    const option =
+      document.createElement("option");
+
+    option.value = subject;
+
+    option.textContent = subject;
+
+    box.appendChild(option);
+
+  });
+
+}
+
+
+$("askAIBtn")
+.addEventListener(
+  "click",
+  () => {
+
+    const subject =
+      $("aiSubject").value;
+
+    const question =
+      $("question").value.trim();
+
+
+    if(!question)return;
+
+
+    $("answer").classList.remove("hidden");
+
+
+    $("answer").innerHTML = `
+
+      <b>🤖 Teacher</b>
+
+      <br><br>
+
+      Let's solve this ${escapeHTML(subject)}
+      question step by step.
+
+      <br><br>
+
+      First identify the concept involved,
+      write down what you know, and then
+      solve one step at a time.
+
+      <br><br>
+
+      <b>Your question:</b>
+      ${escapeHTML(question)}
+
+    `;
+
+  }
+);
+
+
+/* ================= ROOMS ================= */
+
+$("addRoomBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const name =
+      $("room").value.trim();
+
+    if(!name)return;
+
+
+    appData.rooms.push({
+
+      name:name,
+
+      members:1
+
+    });
+
+
+    $("room").value = "";
+
+    await saveData();
+
+    renderRooms();
+
+  }
+);
+
+
+function renderRooms(){
+
+  const box =
+    $("roomsList");
+
+  box.innerHTML = "";
+
+
+  appData.rooms
+  .forEach(room => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <b>
+        💻 ${escapeHTML(room.name)}
+      </b>
+
+      <p class="muted">
+        ${room.members} students
+      </p>
+
+      <button>
+        Join
+      </button>
+
+    `;
+
+
+    item.querySelector("button")
+    .addEventListener(
+      "click",
+      () => alert(
+        "Study room joined!"
+      )
+    );
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= MEETUPS ================= */
+
+const meetupData = [
+
+  [
+    "Badminton Students",
+    "Telangana",
+    "Sports",
+    "Hyderabad"
+  ],
+
+  [
+    "Dance Practice",
+    "Telangana",
+    "Dance",
+    "Hyderabad"
+  ],
+
+  [
+    "Student Singing Circle",
+    "Andhra Pradesh",
+    "Singing",
+    "Vijayawada"
+  ],
+
+  [
+    "Art Meetup",
+    "Andhra Pradesh",
+    "Art",
+    "Visakhapatnam"
+  ],
+
+  [
+    "Student Theatre",
+    "Delhi",
+    "Acting",
+    "Delhi"
+  ],
+
+  [
+    "Coding Students",
+    "Karnataka",
+    "Coding",
+    "Bengaluru"
+  ],
+
+  [
+    "Study Circle",
+    "Maharashtra",
+    "Study",
+    "Mumbai"
+  ]
+
+];
+
+
+$("meetupState")
+.addEventListener(
+  "change",
+  renderMeetups
+);
+
+
+$("meetupType")
+.addEventListener(
+  "change",
+  renderMeetups
+);
+
+
+function renderMeetups(){
+
+  const state =
+    $("meetupState").value;
+
+  const type =
+    $("meetupType").value;
+
+  const box =
+    $("meetupsList");
+
+  box.innerHTML = "";
+
+
+  meetupData.forEach(
+    (meetup,index) => {
+
+      if(
+        state !== "All States" &&
+        state !== meetup[1]
+      )return;
+
+
+      if(
+        type !== "All Activities" &&
+        type !== meetup[2]
+      )return;
+
+
+      const joined =
+        appData.meetups.includes(index);
+
+
+      const item =
+        document.createElement("div");
+
+      item.className = "item";
+
+
+      item.innerHTML = `
+
+        <b>
+          📍 ${escapeHTML(meetup[0])}
+        </b>
+
+        <p class="muted">
+          ${escapeHTML(meetup[2])}
+          •
+          ${escapeHTML(meetup[3])},
+          ${escapeHTML(meetup[1])}
+        </p>
+
+        <button>
+          ${joined ? "Joined" : "Join"}
+        </button>
+
+      `;
+
+
+      item.querySelector("button")
+      .addEventListener(
+        "click",
+        async () => {
+
+          if(
+            !appData.meetups.includes(index)
+          ){
+
+            appData.meetups.push(index);
+
+            markActivity();
+
+            await saveData();
+
+          }
+
+          renderMeetups();
+
+          updateProfile();
+
+        }
+      );
+
+
+      box.appendChild(item);
+
+    }
+  );
+
+}
+
+
+/* ================= TALENTS ================= */
+
+$("addTalentBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const type =
+      $("talentType").value;
+
+    const text =
+      $("talent").value.trim();
+
+
+    if(!text)return;
+
+
+    appData.talents.push({
+
+      name:userProfile.name,
+
+      type:type,
+
+      text:text,
+
+      likes:0
+
+    });
+
+
+    $("talent").value = "";
+
+    markActivity();
+
+    await saveData();
+
+    renderTalents();
+
+  }
+);
+
+
+function renderTalents(){
+
+  const box =
+    $("talentsList");
+
+  box.innerHTML = "";
+
+
+  appData.talents
+  .forEach((talent,index) => {
+
+    const item =
+      document.createElement("div");
+
+    item.className = "item";
+
+
+    item.innerHTML = `
+
+      <span class="tag">
+        ${escapeHTML(talent.type)}
+      </span>
+
+      <p>
+        <b>${escapeHTML(talent.name)}</b>
+      </p>
+
+      <p>
+        ${escapeHTML(talent.text)}
+      </p>
+
+      <button>
+        ❤️ ${talent.likes || 0}
+      </button>
+
+    `;
+
+
+    item.querySelector("button")
+    .addEventListener(
+      "click",
+      async () => {
+
+        talent.likes =
+          (talent.likes || 0) + 1;
+
+        await saveData();
+
+        renderTalents();
+
+      }
+    );
+
+
+    box.appendChild(item);
+
+  });
+
+}
+
+
+/* ================= PROFILE ================= */
+
+$("editProfileBtn")
+.addEventListener(
+  "click",
+  async () => {
+
+    const className =
+      prompt(
+        "Class / education:",
+        userProfile.className || ""
+      );
+
+
+    if(className !== null){
+
+      userProfile.className =
+        className;
+
+    }
+
+
+    const goal =
+      prompt(
+        "Study goal:",
+        userProfile.goal || ""
+      );
+
+
+    if(goal !== null){
+
+      userProfile.goal =
+        goal;
+
+    }
+
+
+    await setDoc(
+
+      doc(
+        db,
+        "users",
+        currentUser.uid
+      ),
+
+      userProfile,
+
+      {merge:true}
+
+    );
+
+
+    renderProfile();
+
+  }
+);
+
+
+function updateProfile(){
+
+  const total =
+    appData.topics.length +
+    appData.tasks.length;
+
+
+  const done =
+    appData.topics
+      .filter(topic => topic.done)
+      .length
+    +
+    appData.tasks
+      .filter(task => task.done)
+      .length;
+
+
+  const percent =
+    total
+    ? Math.round(done / total * 100)
+    : 0;
+
+
+  $("homeBar")
+    .style.width =
+    percent + "%";
+
+
+  $("homePercent")
+    .innerText =
+    percent + "%";
+
+
+  renderProfile();
+
+}
+
+
+function renderProfile(){
+
+  if(!userProfile)return;
+
+
+  $("profileName").innerText =
+    userProfile.name || "";
+
+
+  $("profileEmail").innerText =
+    userProfile.email || "";
+
+
+  $("profileExam").innerText =
+    userProfile.exam || "—";
+
+
+  $("profileClass").innerText =
+    userProfile.className || "—";
+
+
+  $("profileGoal").innerText =
+    userProfile.goal || "—";
+
+
+  $("profileSubjects").innerText =
+    (userProfile.subjects || []).length;
+
+
+  const total =
+    appData.topics.length +
+    appData.tasks.length;
+
+
+  const done =
+    appData.topics
+      .filter(topic => topic.done)
+      .length
+    +
+    appData.tasks
+      .filter(task => task.done)
+      .length;
+
+
+  const percent =
+    total
+    ? Math.round(done / total * 100)
+    : 0;
+
+
+  $("profileBar")
+    .style.width =
+    percent + "%";
+
+
+  $("profilePercent")
+    .innerText =
+    percent + "% overall progress";
+
+
+  $("topicCount")
+    .innerText =
+    appData.topics
+      .filter(topic => topic.done)
+      .length;
+
+
+  $("taskCount")
+    .innerText =
+    appData.tasks
+      .filter(task => task.done)
+      .length;
+
+
+  $("postCount")
+    .innerText =
+    appData.posts.length;
+
+
+  $("resourceCount")
+    .innerText =
+    appData.resources.length;
+
+
+  $("streak")
+    .innerText =
+    getStreak() + " days";
+
+
+  const badges = [];
+
+
+  if(
+    appData.topics
+      .some(topic => topic.done)
+  ){
+
+    badges.push("📚 First Topic");
+
+  }
+
+
+  if(
+    appData.topics
+      .filter(topic => topic.done)
+      .length >= 5
+  ){
+
+    badges.push("🔥 5 Topics");
+
+  }
+
+
+  if(
+    appData.tasks
+      .filter(task => task.done)
+      .length >= 5
+  ){
+
+    badges.push("✅ Task Master");
+
+  }
+
+
+  if(appData.posts.length){
+
+    badges.push("📰 First Post");
+
+  }
+
+
+  if(appData.resources.length >= 3){
+
+    badges.push("📎 Resource Helper");
+
+  }
+
+
+  if(
+    appData.groups
+      .some(group => group.joined)
+  ){
+
+    badges.push("👥 Team Player");
+
+  }
+
+
+  if(appData.meetups.length){
+
+    badges.push("📍 Explorer");
+
+  }
+
+
+  $("badges").innerText =
+
+    badges.length
+    ? badges.join(" • ")
+    : "Complete activities to unlock badges.";
+
+}
+
+
+/* ================= STREAK ================= */
+
+function markActivity(){
+
+  const date =
+    new Date()
+      .toISOString()
+      .slice(0,10);
+
+
+  if(!appData.activity){
+
+    appData.activity = {};
+
+  }
+
+
+  appData.activity[date] = true;
+
+}
+
+
+function getStreak(){
+
+  let streak = 0;
+
+  const date = new Date();
+
+
+  while(true){
+
+    const key =
+      date
+        .toISOString()
+        .slice(0,10);
+
+
+    if(
+      !appData.activity ||
+      !appData.activity[key]
+    ){
+
+      break;
+
+    }
+
+
+    streak++;
+
+    date.setDate(
+      date.getDate() - 1
+    );
+
+  }
+
+
+  return streak;
+
+}
+
+
+/* ================= REFRESH ================= */
+
+function refresh(){
+
+  if(!userProfile)return;
+
+
+  renderSubjects();
+
+  renderTopics();
+
+  renderTasks();
+
+  renderPosts();
+
+  renderResources();
+
+  renderGroups();
+
+  renderChat();
+
+  renderRooms();
+
+  renderMeetups();
+
+  renderTalents();
+
+  loadAISubjects();
+
+  updateProfile();
+
+
+  $("homeExam").innerText =
+    "Preparing for: " +
+    userProfile.exam;
+
+}
+
+
+/* ================= START ================= */
+
+timerUpdate();
+
+</script>
+
+</body>
+</html>
